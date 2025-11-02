@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "spicedb-ui.fullname" . }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ include "spicedb-ui.name" . }}
+  template:
+    metadata:
+      labels:
+        app: {{ include "spicedb-ui.name" . }}
+    spec:
+      containers:
+        - name: spicedb-ui
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: 8080
+          command: ["npm","start"]
+          env:
+            - name: SPICEDB_URL
+              value: "http://{{ .Values.spicedb.host }}:{{ .Values.spicedb.port }}"
+            - name: SPICEDB_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.secret.name }}
+                  key: SPICEDB_TOKEN
+

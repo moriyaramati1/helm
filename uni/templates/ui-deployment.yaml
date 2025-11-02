@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "spicedb-ui.fullname" . }}
+  labels:
+    app: {{ include "spicedb-ui.name" . }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ include "spicedb-ui.name" . }}
+  template:
+    metadata:
+      labels:
+        app: {{ include "spicedb-ui.name" . }}
+    spec:
+      containers:
+        - name: spicedb-ui
+          image: "{{ .Values.ui.image.repository }}:{{ .Values.ui.image.tag }}"
+          imagePullPolicy: {{ .Values.ui.image.pullPolicy }}
+          ports:
+            - containerPort: 8080
+          command: ["npm", "start"]
+          env:
+            - name: SPICEDB_URL
+              value: "http://spicedb-bundle-spicedb.moriyaramati1-dev.svc.cluster.local:50051"
+            - name: SPICEDB_TOKEN
+              value: "your-token-here"

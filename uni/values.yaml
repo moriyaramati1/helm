@@ -1,0 +1,22 @@
+spicedb:
+  replicas: 3
+  image:
+    repository: quay.io/authzed/spicedb
+    tag: latest
+    pullPolicy: IfNotPresent
+  grpc:
+    port: 50051
+    presharedKey: "mysecretkey123"
+  http:
+    port: 8443
+
+ui:
+  image:
+    repository: moriyaramati1/spicedb-ui
+    tag: latest
+    pullPolicy: IfNotPresent
+  secret:
+    create: true
+    name: spicedb-ui-secret
+    data:
+      SPICEDB_TOKEN: "your-token-here"

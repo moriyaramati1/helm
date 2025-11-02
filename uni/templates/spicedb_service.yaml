@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "spicedb.fullname" . }}
+  labels:
+    app: {{ include "spicedb.name" . }}
+spec:
+  type: ClusterIP
+  selector:
+    app: {{ include "spicedb.name" . }}
+  ports:
+    - name: grpc
+      port: {{ .Values.spicedb.grpc.port }}
+      targetPort: grpc
+    - name: http
+      port: {{ .Values.spicedb.http.port }}
+      targetPort: http

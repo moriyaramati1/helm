@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "spicedb.fullname" . }}
+  labels:
+    {{- include "spicedb.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.spicedb.replicas }}
+  selector:
+    matchLabels:
+      app: {{ include "spicedb.name" . }}
+  template:
+    metadata:
+      labels:
+        app: {{ include "spicedb.name" . }}
+    spec:
+      containers:
+        - name: spicedb
+          image: "{{ .Values.spicedb.image.repository }}:{{ .Values.spicedb.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.spicedb.image.pullPolicy }}
+          args:
+            - serve
+            - --grpc-enabled=true
+            - --http-enabled=true
+            - --dispatch-cluster-enabled=true
+            - --datastore-engine=memory
+            - --grpc-preshared-key={{ .Values.spicedb.grpc.presharedKey }}
+          ports:
+            - containerPort: {{ .Values.spicedb.grpc.port }}
+              name: grpc
+            - containerPort: {{ .Values.spicedb.http.port }}
+              name: http
+
+---

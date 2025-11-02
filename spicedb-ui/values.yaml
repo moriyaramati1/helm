@@ -1,0 +1,18 @@
+image:
+  repository: moriyaramati1/spicedb-ui
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8080
+
+spicedb:
+  host: spicedb.default.svc.cluster.local
+  port: 50051
+
+secret:
+  create: true
+  name: spicedb-ui-secret
+  data:
+    SPICEDB_TOKEN: "your-token-here"
